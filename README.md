@@ -1,10 +1,11 @@
+
 # Amazon Stock Price Forecasting Using LSTM (PyTorch)
 
 ## Project Overview
 
-This project uses a Long Short-Term Memory (LSTM) neural network built with PyTorch to forecast Amazon (AMZN) stock closing prices from historical stock market data.
+This project focuses on forecasting Amazon (AMZN) stock closing prices using a Long Short-Term Memory (LSTM) neural network developed with PyTorch.
 
-The model uses the previous 7 days of closing prices to predict the next closing price. The notebook demonstrates a time-series forecasting workflow, including data preparation, normalization, model training, prediction, and visualization.
+The model learns patterns from historical stock closing prices and predicts future closing prices based on the previous 7 days of data.
 
 ## Technologies Used
 
@@ -22,69 +23,75 @@ The model uses the previous 7 days of closing prices to predict the next closing
 Amazon Stock Price Forecasting Using LSTM/
 │
 ├── env/                            # Python virtual environment
-├── .gitignore                      # Files and folders excluded from Git
+├── .gitignore                      # Git ignore configuration
 ├── amazon_stock_forecasting.ipynb  # Main Jupyter Notebook
-├── AMZN.csv                        # Amazon historical stock data
-├── README.md                       # Project documentation
-└── requirements.txt                # Python dependencies
+├── AMZN.csv                        # Amazon historical stock dataset
+├── requirements.txt                # Project dependencies
+└── README.md                       # Project documentation
 ```
 
 ## Project Workflow
 
-1. Load the Amazon stock dataset from `AMZN.csv`.
-2. Select the `Date` and `Close` columns.
-3. Convert the date column to datetime format and visualize historical closing prices.
-4. Create time-series sequences using a 7-day lookback window.
-5. Normalize the data using `MinMaxScaler`, scaling values between -1 and 1.
-6. Split the dataset into training (95%) and testing (5%) sets.
-7. Convert the prepared data into PyTorch tensors and create PyTorch DataLoaders.
-8. Build an LSTM neural network with a fully connected output layer.
-9. Train the model using the Adam optimizer and Mean Squared Error (MSE) loss.
-10. Generate predictions and compare them with actual closing prices.
+1. Load historical Amazon stock data from the CSV file.
+2. Select Date and Closing Price columns.
+3. Convert dates into datetime format.
+4. Visualize historical stock closing prices.
+5. Prepare time-series sequences using a 7-day lookback window.
+6. Normalize data using MinMaxScaler.
+7. Split the dataset into 95% training data and 5% testing data.
+8. Convert the prepared data into PyTorch tensors.
+9. Create a custom PyTorch Dataset and DataLoader.
+10. Build an LSTM neural network.
+11. Train the model using the Adam optimizer and MSE loss function.
+12. Generate predictions and visualize actual vs. predicted stock prices.
 
 ## Model Configuration
 
 | Parameter | Value |
 |---|---|
-| Model | LSTM |
-| Deep Learning Framework | PyTorch |
+| Model Architecture | LSTM |
+| Framework | PyTorch |
 | Input Feature | Closing Price |
-| Lookback Window | 7 days |
+| Lookback Window | 7 Days |
 | Hidden Size | 4 |
 | Number of LSTM Layers | 1 |
 | Batch Size | 16 |
 | Learning Rate | 0.001 |
-| Number of Epochs | 10 |
+| Epochs | 10 |
 | Optimizer | Adam |
-| Loss Function | Mean Squared Error (MSE) |
-| Training / Testing Split | 95% / 5% |
+| Loss Function | MSELoss |
+| Training Data | 95% |
+| Testing Data | 5% |
 
 ## Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/amazon-stock-price-forecasting-lstm.git
-cd amazon-stock-price-forecasting-lstm
+git clone https://github.com/LahiruButhsara34/Amazon-Stock-Price-Forecasting-Using-LSTM.git
 ```
 
-Replace `your-username` with your GitHub username.
+### 2. Navigate to the Project Directory
 
-### 2. Create and Activate a Virtual Environment (Optional)
+```bash
+cd Amazon-Stock-Price-Forecasting-Using-LSTM
+```
+
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv env
 ```
 
-On Windows:
+### 4. Activate the Virtual Environment
+
+For Windows:
 
 ```bash
-env\\Scripts\\activate
+cd env/Scripts/activate
 ```
 
-### 3. Install Dependencies
-
-Make sure your virtual environment is activated, then run:
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -93,20 +100,31 @@ pip install -r requirements.txt
 ## Run the Project
 
 1. Open the project folder in Visual Studio Code.
-2. Select the Python interpreter from the `env` virtual environment.
+2. Select the Python interpreter from the virtual environment.
 3. Open `amazon_stock_forecasting.ipynb`.
-4. Run the notebook cells in order.
+4. Run the notebook cells sequentially.
 
-Make sure `AMZN.csv` is in the project root folder so the notebook can load the dataset.
+Make sure the `AMZN.csv` dataset is available in the project directory.
 
-## Visualizations
+## Results and Visualization
 
-The notebook generates visualizations for:
+The project generates visualizations to compare actual and predicted Amazon stock closing prices.
 
-- Historical Amazon stock closing prices.
-- Actual vs. predicted closing prices for the training data.
-- Actual vs. predicted closing prices for the testing data.
+The visualizations include:
+
+- Historical Amazon Stock Closing Prices.
+- Actual vs. Predicted Training Prices.
+- Actual vs. Predicted Testing Prices.
+
+## Key Learning Outcomes
+
+- Understanding Time Series Forecasting.
+- Building LSTM Neural Networks using PyTorch.
+- Working with PyTorch Datasets and DataLoaders.
+- Data Preprocessing and Normalization.
+- Model Training and Prediction.
+- Visualizing Machine Learning Results.
 
 ## Disclaimer
 
-This project is intended for educational purposes only. Stock price predictions are not guaranteed to be accurate and should not be used as financial advice or as the sole basis for investment decisions.
+This project is developed for educational purposes only. Stock price predictions are not guaranteed to be accurate and should not be considered financial advice or investment recommendations.
